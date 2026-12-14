@@ -1,75 +1,182 @@
-# React + TypeScript + Vite
+# Fibonacci Boxes
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive, horizontally scrollable Fibonacci sequence visualizer built with React, TypeScript, Vite, and Tailwind CSS.
 
-Currently, two official plugins are available:
+The application dynamically generates Fibonacci numbers based on user input and displays them in a draggable horizontal container with scroll-driven active states, smooth hover animations, and intelligent scroll position preservation.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Dynamic rendering:** Generate between 10 and 50 Fibonacci boxes, with a default count of 30.
+- **Drag-to-scroll:** Navigate through boxes using mouse drag interactions.
+- **Native scrolling:** Support for scrollbars, trackpads, keyboard navigation, and mobile touch gestures.
+- **Scroll-driven active state:** Automatically highlight the active box based on the horizontal scroll position.
+- **Scroll position preservation:** Maintain the current scroll position when the number of boxes changes.
+- **Sticky-end scrolling:** Remain at the end of the container when the box count changes while scrolled to the end.
+- **Input validation:** Accept only integer values within the supported range.
+- **Hover animations:** Smooth scaling transitions without affecting surrounding elements.
+- **Responsive layout:** Adapt the scrollable container to different viewport sizes.
+- **Number formatting:** Display large Fibonacci numbers with thousand separators.
+- **Custom scrollbar:** Provide a consistent horizontal scrollbar appearance where supported.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+| Technology | Purpose |
+|---|---|
+| React | Component-based UI development |
+| TypeScript | Static typing and type safety |
+| Vite | Development server and build tooling |
+| Tailwind CSS | Styling and responsive layout |
+| Pointer Events API | Mouse drag interactions |
+| ResizeObserver API | Container resize detection |
+| ESLint | Code quality and consistency |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Prerequisites
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Make sure Node.js and npm are installed on your machine and that your Node.js version is compatible with Vite.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Installation
 
+Clone the repository and navigate to the project directory.
+
+Install the project dependencies:
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Development
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Start the development server:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run dev
 ```
+
+Open the application in your browser:
+
+```text
+http://localhost:5173
+```
+
+### Production Build
+
+Generate an optimized production build:
+
+```bash
+npm run build
+```
+
+Preview the production build locally:
+
+```bash
+npm run preview
+```
+
+### Linting
+
+Run ESLint to check the codebase:
+
+```bash
+npm run lint
+```
+
+## Project Structure
+
+```text
+fibonacci-boxes/
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── BoxCountInput.tsx
+│   │   ├── FibonacciBox.tsx
+│   │   └── FibonacciBoxes.tsx
+│   ├── utils/
+│   │   └── fibonacci.ts
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── eslint.config.js
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
+```
+
+## Component Architecture
+
+The application follows a component-based architecture with clearly separated responsibilities.
+
+### `FibonacciBoxes`
+
+The main container component responsible for:
+
+- Managing application state.
+- Validating the number of boxes.
+- Rendering the Fibonacci sequence.
+- Handling pointer interactions.
+- Managing horizontal scrolling.
+- Calculating the active box.
+- Preserving scroll position after count changes.
+- Responding to container resizing.
+
+### `FibonacciBox`
+
+A reusable presentational component responsible for:
+
+- Displaying individual Fibonacci numbers.
+- Applying active and inactive styles.
+- Handling hover animations through CSS.
+- Formatting large numbers.
+
+The component receives its value and active state through props and does not maintain independent state.
+
+### `BoxCountInput`
+
+A controlled input component responsible for displaying the current input value and communicating input changes to its parent.
+
+### `generateFibonacci`
+
+A pure utility function responsible for generating the Fibonacci sequence independently of the UI.
+
+## Implementation Details
+
+### Fibonacci Sequence Generation
+
+The Fibonacci sequence is generated using an iterative algorithm, where each number is the sum of the previous two numbers.
+
+```typescript
+export function generateFibonacci(count: number): number[] {
+  const numbers: number[] = []
+
+  let a = 1
+  let b = 1
+
+  for (let i = 0; i < count; i++) {
+    numbers.push(a)
+
+    const next = a + b
+    a = b
+    b = next
+  }
+
+  return numbers
+}
+```
+
+The iterative approach avoids redundant recursive calculations.
+
+| Complexity | Value |
+|---|---|
+| Time complexity | O(n) |
+| Space complexity | O(n) |
+| Auxiliary space complexity | O(1) |
+
+
+## Author
+
+Hasti Tavassoli
+
+Developed as a frontend technical interview assignment.
