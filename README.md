@@ -92,6 +92,9 @@ fibonacci-boxes/
 │   │   ├── BoxCountInput.tsx
 │   │   ├── FibonacciBox.tsx
 │   │   └── FibonacciBoxes.tsx
+│   ├── hooks/
+│   │   ├── useDragScroll.ts
+│   │   ├── useScrollPosition.ts
 │   ├── utils/
 │   │   └── fibonacci.ts
 │   ├── App.tsx
