@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+.fibonacci-scrollbar::-webkit-scrollbar {
+  height: 8px;
+}
+
+.fibonacci-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.fibonacci-scrollbar::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 10px;
+}
+
+.fibonacci-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #a0a0a0;
+}
+
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  .fibonacci-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #c1c1c1 #f1f1f1;
+  }
+}
